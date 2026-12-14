@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Denys Bidiuk — BI Developer & Data Analyst</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #263348;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --border: #334155;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Top bar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 0.4rem;
+      background: var(--surface);
+      padding: 0.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    /* Hero */
+    .hero { margin-bottom: 3.5rem; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #34d399;
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .bio {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 760px;
+      margin-bottom: 1.75rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover { background: #7dd3fc; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: var(--surface-hover); }
+
+    /* Sections */
+    section { margin-bottom: 3.5rem; }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* Metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .metric-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    .skill-box h3 {
+      font-size: 1rem;
+      margin-bottom: 0.85rem;
+      color: var(--text);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      background: var(--badge-bg);
+      color: var(--accent);
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Projects / Experience Cases */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.1rem;
+    }
+
+    /* Credentials */
+    .cert-list {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .cert-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .cert-title { font-weight: 600; font-size: 0.98rem; }
+    .cert-org { color: var(--muted); font-size: 0.88rem; }
+    .cert-year {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--badge-bg);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">denys-analytics.github.io</div>
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('de')" id="btn-de">DE</button>
+        <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span data-i18n="status">Bremen, Deutschland · Offen für Festanstellung (Vor Ort / Hybrid / Remote)</span>
+        </div>
+        <h1>Denys Bidiuk</h1>
+        <div class="subtitle" data-i18n="subtitle">
+          BI Developer & Data Analyst · Power BI, SQL, Python & ERP/EDI-Datenintegration
+        </div>
+        <p class="bio" data-i18n="bio">
+          Analytiker mit über 5 Jahren Praxiserfahrung in der Transformation komplexer operativer Daten und ERP-Daten in verlässliche Dashboards, KPIs und automatisierte Workflows für Logistik, Einkauf, Supply Chain und Vertrieb.
+        </p>
+        <div class="cta-group">
+          <a href="mailto:denisbidiuk@gmail.com" class="btn btn-primary" data-i18n="cta_email">E-Mail schreiben</a>
+          <a href="https://www.linkedin.com/in/denys-bidiuk/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+          <a href="https://github.com/denys-analytics" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+        </div>
+      </section>
+
+      <!-- METRICS -->
+      <section>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-value">5+ Jahre</div>
+            <div class="metric-label" data-i18n="m1">Praxiserfahrung in BI, Datenanalyse & ERP-Integration</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">-30 %</div>
+            <div class="metric-label" data-i18n="m2">Reduzierung manueller Dateneingaben durch automatisches Matching</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">-20 %</div>
+            <div class="metric-label" data-i18n="m3">Weniger Lieferverzögerungen durch Supply-Chain-Dashboards</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">1.588 UE</div>
+            <div class="metric-label" data-i18n="m4">Weiterbildung Data Analyst + KI (IT Career Hub Berlin)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section>
+        <h2 data-i18n="skills_title">Kernkompetenzen & Tech-Stack</h2>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3 data-i18n="sk1">BI & Datenvisualisierung</h3>
+            <div class="tags">
+              <span class="tag">Microsoft Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">Power Query</span>
+              <span class="tag">Datenmodellierung</span>
+              <span class="tag">Qlik Sense</span>
+              <span class="tag">Tableau</span>
+              <span class="tag">KPI-Design</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <h3 data-i18n="sk2">Datenbanken, Code & ETL</h3>
+            <div class="tags">
+              <span class="tag">SQL (MySQL, PostgreSQL)</span>
+              <span class="tag">Python (Pandas, Seaborn)</span>
+              <span class="tag">ETL / Datenpipelines</span>
+              <span class="tag">Datenqualität</span>
+              <span class="tag">MS Excel (Pivot, Makros)</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <h3 data-i18n="sk3">ERP, EDI & Prozesse</h3>
+            <div class="tags">
+              <span class="tag">ERP / CRM (BAS / 1C)</span>
+              <span class="tag">SAP Grundlagen</span>
+              <span class="tag">EDI (Comarch, Edin, Metro Link)</span>
+              <span class="tag">Qualitätssicherung (QA)</span>
+              <span class="tag">KI-Workflows</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KEY CASES -->
+      <section>
+        <h2 data-i18n="cases_title">Ausgewählte Schwerpunkte & Projekterfahrung</h2>
+        <div class="projects-grid">
+          <div class="project-card">
+            <div>
+              <h3 data-i18n="c1_title">Supply Chain & Logistik-Reporting (Power BI / Qlik)</h3>
+              <p data-i18n="c1_desc">
+                Konzeption und Pflege interaktiver Management-Dashboards für Vertrieb, Einkauf und Logistik. Transparenz über Bestände, Lieferzeiten und Engpässe führte zu 20 % weniger Lieferverzögerungen.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Power BI</span>
+              <span class="tag">Qlik Sense</span>
+              <span class="tag">DAX</span>
+              <span class="tag">SQL</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div>
+              <h3 data-i18n="c2_title">Automatisierter ERP- & EDI-Datenabgleich</h3>
+              <p data-i18n="c2_desc">
+                Integration und Plausibilitätsprüfung von Belegflüssen zwischen ERP-Systemen und elektronischen Handelsplattformen (Comarch, Metro Link, Edin). Steigerung der Berichtsgenauigkeit um 25 %.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">ETL</span>
+              <span class="tag">EDI</span>
+              <span class="tag">ERP</span>
+              <span class="tag">Data Quality</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div>
+              <h3 data-i18n="c3_title">Produkt- & Datenanalyse mit Python & SQL</h3>
+              <p data-i18n="c3_desc">
+                Explorative Datenanalyse, Kohorten- und Funnel-Auswertungen, statistische Hypothesentests sowie Automatisierung wiederkehrender Datenaufbereitungen mit Python und SQL.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Jupyter</span>
+              <span class="tag">Analytics</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION & CERTIFICATIONS -->
+      <section>
+        <h2 data-i18n="edu_title">Qualifikationen & Anerkennung in Deutschland</h2>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <div class="cert-title" data-i18n="e1_t">ZAB-Zeugnisbewertung: Hochschulabschluss auf Master-Ebene</div>
+              <div class="cert-org">Zentralstelle für ausländisches Bildungswesen (KMK, Bonn)</div>
+            </div>
+            <span class="cert-year">Master (ZAB)</span>
+          </li>
+          <li class="cert-item">
+            <div>
+              <div class="cert-title">Data Analyst + KI mit Integration in den deutschen IT-Arbeitsmarkt (1.588 UE)</div>
+              <div class="cert-org">IT Career Hub GmbH, Berlin (ID: 12092510)</div>
+            </div>
+            <span class="cert-year">2025 – 2026</span>
+          </li>
+          <li class="cert-item">
+            <div>
+              <div class="cert-title">Deutsch-Test für Zuwanderer (DTZ – B1)</div>
+              <div class="cert-org">g.a.s.t. / Bundesamt für Migration und Flüchtlinge (BAMF)</div>
+            </div>
+            <span class="cert-year">B1 Zertifikat</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <div>© 2026 Denys Bidiuk · 28777 Bremen, Deutschland</div>
+      <div>
+        <a href="mailto:denisbidiuk@gmail.com">denisbidiuk@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/denys-bidiuk/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const translations = {
+      de: {
+        status: "Bremen, Deutschland · Offen für Festanstellung (Vor Ort / Hybrid / Remote)",
+        subtitle: "BI Developer & Data Analyst · Power BI, SQL, Python & ERP/EDI-Datenintegration",
+        bio: "Analytiker mit über 5 Jahren Praxiserfahrung in der Transformation komplexer operativer Daten und ERP-Daten in verlässliche Dashboards, KPIs und automatisierte Workflows für Logistik, Einkauf, Supply Chain und Vertrieb.",
+        cta_email: "E-Mail schreiben",
+        m1: "Praxiserfahrung in BI, Datenanalyse & ERP-Integration",
+        m2: "Reduzierung manueller Dateneingaben durch automatisches Matching",
+        m3: "Weniger Lieferverzögerungen durch Supply-Chain-Dashboards",
+        m4: "Weiterbildung Data Analyst + KI (IT Career Hub Berlin)",
+        skills_title: "Kernkompetenzen & Tech-Stack",
+        sk1: "BI & Datenvisualisierung",
+        sk2: "Datenbanken, Code & ETL",
+        sk3: "ERP, EDI & Prozesse",
+        cases_title: "Ausgewählte Schwerpunkte & Projekterfahrung",
+        c1_title: "Supply Chain & Logistik-Reporting (Power BI / Qlik)",
+        c1_desc: "Konzeption und Pflege interaktiver Management-Dashboards für Vertrieb, Einkauf und Logistik. Transparenz über Bestände, Lieferzeiten und Engpässe führte zu 20 % weniger Lieferverzögerungen.",
+        c2_title: "Automatisierter ERP- & EDI-Datenabgleich",
+        c2_desc: "Integration und Plausibilitätsprüfung von Belegflüssen zwischen ERP-Systemen und elektronischen Handelsplattformen (Comarch, Metro Link, Edin). Steigerung der Berichtsgenauigkeit um 25 %.",
+        c3_title: "Produkt- & Datenanalyse mit Python & SQL",
+        c3_desc: "Explorative Datenanalyse, Kohorten- und Funnel-Auswertungen, statistische Hypothesentests sowie Automatisierung wiederkehrender Datenaufbereitungen mit Python und SQL.",
+        edu_title: "Qualifikationen & Anerkennung in Deutschland",
+        e1_t: "ZAB-Zeugnisbewertung: Hochschulabschluss auf Master-Ebene"
+      },
+      en: {
+        status: "Bremen, Germany · Open to Permanent Roles (On-site / Hybrid / Remote)",
+        subtitle: "BI Developer & Data Analyst · Power BI, SQL, Python & ERP/EDI Data Integration",
+        bio: "Data Analyst and BI Developer with 5+ years of hands-on experience turning operational and ERP data into reliable dashboards, KPIs, and automated workflows across logistics, purchasing, supply chain, and sales.",
+        cta_email: "Send Email",
+        m1: "Hands-on experience in BI, Data Analytics & ERP Integration",
+        m2: "Reduction in manual data entry via automated invoice matching",
+        m3: "Fewer delivery delays through Supply Chain dashboards",
+        m4: "Data Analyst + AI Training Program (IT Career Hub Berlin)",
+        skills_title: "Core Competencies & Tech Stack",
+        sk1: "BI & Data Visualization",
+        sk2: "Databases, Code & ETL",
+        sk3: "ERP, EDI & Business Processes",
+        cases_title: "Key Focus Areas & Project Experience",
+        c1_title: "Supply Chain & Logistics Reporting (Power BI / Qlik)",
+        c1_desc: "Designed and maintained interactive management dashboards for sales, purchasing, and logistics. Improved visibility into stock levels and lead times, cutting delivery delays by 20%.",
+        c2_title: "Automated ERP & EDI Data Reconciliation",
+        c2_desc: "Integrated and validated document pipelines between ERP systems and EDI platforms (Comarch, Metro Link, Edin), increasing reporting accuracy by 25%.",
+        c3_title: "Product & Data Analytics with Python & SQL",
+        c3_desc: "Exploratory data analysis, cohort and funnel tracking, statistical hypothesis testing, and automated data preparation pipelines using Python and SQL.",
+        edu_title: "Qualifications & German Recognition",
+        e1_t: "ZAB Statement of Comparability: Master's Degree Level"
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+    }
+  </script>
+</body>
+</html>
