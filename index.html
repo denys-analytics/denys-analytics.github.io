@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Denys Bidiuk — BI Developer & Data Analyst</title>
+  <title>Denys Bidiuk — BI Developer &amp; Data Analyst</title>
   <style>
     :root {
       --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-hover: #263348;
+      --surface: rgba(30, 41, 59, 0.88);
+      --surface-hover: rgba(38, 51, 72, 0.96);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-dark: #0284c7;
-      --border: #334155;
+      --border: rgba(51, 65, 85, 0.85);
       --badge-bg: rgba(56, 189, 248, 0.12);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -25,10 +25,49 @@
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle background growth charts & insight markers */
+    .bg-charts {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.16;
+    }
+
+    .bg-grid-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.10), transparent 42%),
+        radial-gradient(circle at 85% 65%, rgba(52, 211, 153, 0.07), transparent 45%);
+    }
+
+    .insight-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: insightPulse 4.5s ease-in-out infinite;
+    }
+
+    .insight-pulse.delay-1 { animation-delay: 1.2s; }
+    .insight-pulse.delay-2 { animation-delay: 2.6s; }
+
+    @keyframes insightPulse {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.45); }
     }
 
     .container {
-      max-width: 960px;
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 2rem 1.25rem 4rem;
     }
@@ -38,9 +77,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 2.5rem;
+      padding-bottom: 2rem;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 3rem;
+      margin-bottom: 2.75rem;
     }
 
     .brand {
@@ -76,8 +115,34 @@
       color: #0f172a;
     }
 
-    /* Hero */
-    .hero { margin-bottom: 3.5rem; }
+    /* Hero with photo on the left */
+    .hero {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 2.25rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      border-radius: 22px;
+      padding: 4px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.75), rgba(52, 211, 153, 0.35));
+      box-shadow: 0 18px 40px rgba(2, 132, 199, 0.18);
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 18px;
+      display: block;
+      background: #1e293b;
+    }
 
     .status-pill {
       display: inline-flex;
@@ -90,7 +155,7 @@
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 500;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.1rem;
     }
 
     .status-dot {
@@ -101,40 +166,40 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 4vw, 2.85rem);
-      line-height: 1.2;
-      margin-bottom: 0.6rem;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 0.55rem;
     }
 
     .subtitle {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       color: var(--accent);
       font-weight: 500;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.1rem;
     }
 
     .bio {
       color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 760px;
-      margin-bottom: 1.75rem;
+      font-size: 1.02rem;
+      max-width: 720px;
+      margin-bottom: 1.5rem;
     }
 
     .cta-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem;
+      gap: 0.8rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.7rem 1.35rem;
+      padding: 0.68rem 1.3rem;
       border-radius: 8px;
       font-weight: 600;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       transition: all 0.2s;
     }
 
@@ -167,7 +232,7 @@
     /* Metrics */
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 1rem;
     }
 
@@ -175,11 +240,12 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.25rem;
+      padding: 1.2rem;
+      backdrop-filter: blur(6px);
     }
 
     .metric-value {
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       font-weight: 700;
       color: var(--accent);
       margin-bottom: 0.25rem;
@@ -187,13 +253,13 @@
 
     .metric-label {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     /* Skills */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 1.15rem;
     }
 
@@ -202,6 +268,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 1.35rem;
+      backdrop-filter: blur(6px);
     }
 
     .skill-box h3 {
@@ -219,39 +286,82 @@
     .tag {
       background: var(--badge-bg);
       color: var(--accent);
-      padding: 0.3rem 0.65rem;
+      padding: 0.28rem 0.62rem;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 500;
     }
 
-    /* Projects / Experience Cases */
+    /* Project Cards with Screenshot -> Linked Title -> Short Description */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.35rem;
     }
 
     .project-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
+      border-radius: 14px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s, border-color 0.2s;
     }
 
-    .project-card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.6rem;
-      color: var(--text);
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.55);
     }
 
-    .project-card p {
+    .project-thumb-link {
+      display: block;
+      aspect-ratio: 16 / 10;
+      background: #0b1222;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover .project-thumb {
+      transform: scale(1.03);
+    }
+
+    .project-body {
+      padding: 1.2rem 1.25rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-title a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .project-title a:hover {
+      text-decoration: underline;
+    }
+
+    .project-desc {
       color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 1.1rem;
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+      flex: 1;
     }
 
     /* Credentials */
@@ -271,6 +381,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 0.5rem;
+      backdrop-filter: blur(6px);
     }
 
     .cert-title { font-weight: 600; font-size: 0.98rem; }
@@ -296,9 +407,63 @@
     }
 
     footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .avatar-wrap {
+        width: 150px;
+        height: 150px;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="bg-grid-glow" aria-hidden="true"></div>
+  <svg class="bg-charts" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="trendGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15" />
+        <stop offset="100%" stop-color="#34d399" stop-opacity="0.7" />
+      </linearGradient>
+      <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+        <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+
+    <!-- Subtle grid lines -->
+    <g stroke="#334155" stroke-width="1" stroke-dasharray="4 8" opacity="0.45">
+      <line x1="0" y1="220" x2="1440" y2="220" />
+      <line x1="0" y1="450" x2="1440" y2="450" />
+      <line x1="0" y1="680" x2="1440" y2="680" />
+    </g>
+
+    <!-- Growth area & trend -->
+    <path d="M 0 760 L 210 700 L 420 725 L 640 590 L 890 520 L 1140 360 L 1440 210 L 1440 900 L 0 900 Z" fill="url(#areaGrad)" />
+    <path d="M 0 760 L 210 700 L 420 725 L 640 590 L 890 520 L 1140 360 L 1440 210" fill="none" stroke="url(#trendGrad)" stroke-width="2.5" />
+
+    <!-- Secondary subtle curve -->
+    <path d="M 0 840 L 280 770 L 560 790 L 830 660 L 1120 580 L 1440 430" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.65" />
+
+    <!-- Highlighted insight markers -->
+    <g>
+      <circle cx="640" cy="590" r="18" fill="#38bdf8" opacity="0.16" class="insight-pulse" />
+      <circle cx="640" cy="590" r="4.5" fill="#38bdf8" />
+      <text x="656" y="582" fill="#7dd3fc" font-size="13" font-family="monospace">INSIGHT · +25% DQ</text>
+
+      <circle cx="1140" cy="360" r="22" fill="#34d399" opacity="0.16" class="insight-pulse delay-1" />
+      <circle cx="1140" cy="360" r="4.5" fill="#34d399" />
+      <text x="1158" y="352" fill="#6ee7b7" font-size="13" font-family="monospace">KPI · -30% EFFORT</text>
+
+      <circle cx="890" cy="520" r="16" fill="#38bdf8" opacity="0.15" class="insight-pulse delay-2" />
+      <circle cx="890" cy="520" r="4" fill="#38bdf8" />
+      <text x="905" y="514" fill="#7dd3fc" font-size="12" font-family="monospace">SLA · -20% DELAY</text>
+    </g>
+  </svg>
+
   <div class="container">
     <header>
       <div class="brand">denys-analytics.github.io</div>
@@ -311,21 +476,26 @@
     <main>
       <!-- HERO -->
       <section class="hero">
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          <span data-i18n="status">Bremen, Deutschland · Offen für Festanstellung (Vor Ort / Hybrid / Remote)</span>
+        <div class="avatar-wrap">
+          <img src="assets/1.jpeg" alt="Denys Bidiuk" class="avatar-img" />
         </div>
-        <h1>Denys Bidiuk</h1>
-        <div class="subtitle" data-i18n="subtitle">
-          BI Developer & Data Analyst · Power BI, SQL, Python & ERP/EDI-Datenintegration
-        </div>
-        <p class="bio" data-i18n="bio">
-          Analytiker mit über 5 Jahren Praxiserfahrung in der Transformation komplexer operativer Daten und ERP-Daten in verlässliche Dashboards, KPIs und automatisierte Workflows für Logistik, Einkauf, Supply Chain und Vertrieb.
-        </p>
-        <div class="cta-group">
-          <a href="mailto:denisbidiuk@gmail.com" class="btn btn-primary" data-i18n="cta_email">E-Mail schreiben</a>
-          <a href="https://www.linkedin.com/in/denys-bidiuk/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
-          <a href="https://github.com/denys-analytics" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+        <div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span data-i18n="status">Bremen, Deutschland · Offen für Festanstellung (Vor Ort / Hybrid / Remote)</span>
+          </div>
+          <h1>Denys Bidiuk</h1>
+          <div class="subtitle" data-i18n="subtitle">
+            BI Developer &amp; Data Analyst · Power BI, SQL, Python, ERP/EDI &amp; Automatisierung
+          </div>
+          <p class="bio" data-i18n="bio">
+            Analytiker mit über 6 Jahren Praxiserfahrung in Prozessanalyse, Datenmodellierung sowie der Transformation operativer ERP-/EDI-Daten in verlässliche Dashboards, KPIs und automatisierte Workflows.
+          </p>
+          <div class="cta-group">
+            <a href="mailto:denisbidiuk@gmail.com" class="btn btn-primary" data-i18n="cta_email">E-Mail schreiben</a>
+            <a href="https://www.linkedin.com/in/denys-bidiuk/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+            <a href="https://github.com/denys-analytics" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+          </div>
         </div>
       </section>
 
@@ -333,30 +503,30 @@
       <section>
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-value">5+ Jahre</div>
-            <div class="metric-label" data-i18n="m1">Praxiserfahrung in BI, Datenanalyse & ERP-Integration</div>
+            <div class="metric-value">6+ Jahre</div>
+            <div class="metric-label" data-i18n="m1">Praxiserfahrung in BI, Analyse, QA &amp; ERP-Integration</div>
           </div>
           <div class="metric-card">
             <div class="metric-value">-30 %</div>
-            <div class="metric-label" data-i18n="m2">Reduzierung manueller Dateneingaben durch automatisches Matching</div>
+            <div class="metric-label" data-i18n="m2">Reduzierung manueller Dateneingaben durch Automatisierung</div>
           </div>
           <div class="metric-card">
             <div class="metric-value">-20 %</div>
             <div class="metric-label" data-i18n="m3">Weniger Lieferverzögerungen durch Supply-Chain-Dashboards</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value">1.588 UE</div>
-            <div class="metric-label" data-i18n="m4">Weiterbildung Data Analyst + KI (IT Career Hub Berlin)</div>
+            <div class="metric-value">+25 %</div>
+            <div class="metric-label" data-i18n="m4">Höhere Datenqualität &amp; Konsistenz im Reporting</div>
           </div>
         </div>
       </section>
 
       <!-- SKILLS -->
       <section>
-        <h2 data-i18n="skills_title">Kernkompetenzen & Tech-Stack</h2>
+        <h2 data-i18n="skills_title">Kernkompetenzen &amp; Tech-Stack</h2>
         <div class="skills-grid">
           <div class="skill-box">
-            <h3 data-i18n="sk1">BI & Datenvisualisierung</h3>
+            <h3 data-i18n="sk1">BI &amp; Datenvisualisierung</h3>
             <div class="tags">
               <span class="tag">Microsoft Power BI</span>
               <span class="tag">DAX</span>
@@ -368,21 +538,21 @@
             </div>
           </div>
           <div class="skill-box">
-            <h3 data-i18n="sk2">Datenbanken, Code & ETL</h3>
+            <h3 data-i18n="sk2">Datenbanken, Code &amp; ETL</h3>
             <div class="tags">
               <span class="tag">SQL (MySQL, PostgreSQL)</span>
+              <span class="tag">MongoDB</span>
               <span class="tag">Python (Pandas, Seaborn)</span>
               <span class="tag">ETL / Datenpipelines</span>
-              <span class="tag">Datenqualität</span>
-              <span class="tag">MS Excel (Pivot, Makros)</span>
+              <span class="tag">MS Excel</span>
             </div>
           </div>
           <div class="skill-box">
-            <h3 data-i18n="sk3">ERP, EDI & Prozesse</h3>
+            <h3 data-i18n="sk3">ERP, EDI &amp; Prozessanalyse</h3>
             <div class="tags">
               <span class="tag">ERP / CRM (BAS / 1C)</span>
-              <span class="tag">SAP Grundlagen</span>
               <span class="tag">EDI (Comarch, Edin, Metro Link)</span>
+              <span class="tag">Anforderungsanalyse</span>
               <span class="tag">Qualitätssicherung (QA)</span>
               <span class="tag">KI-Workflows</span>
             </div>
@@ -390,60 +560,91 @@
         </div>
       </section>
 
-      <!-- KEY CASES -->
+      <!-- PROJECTS -->
       <section>
-        <h2 data-i18n="cases_title">Ausgewählte Schwerpunkte & Projekterfahrung</h2>
+        <h2 data-i18n="projects_title">GitHub-Projekte</h2>
         <div class="projects-grid">
-          <div class="project-card">
-            <div>
-              <h3 data-i18n="c1_title">Supply Chain & Logistik-Reporting (Power BI / Qlik)</h3>
-              <p data-i18n="c1_desc">
-                Konzeption und Pflege interaktiver Management-Dashboards für Vertrieb, Einkauf und Logistik. Transparenz über Bestände, Lieferzeiten und Engpässe führte zu 20 % weniger Lieferverzögerungen.
+          <article class="project-card">
+            <a href="https://github.com/denys-analytics/rios-analytics-dashboard" target="_blank" rel="noopener" class="project-thumb-link">
+              <img src="assets/Rios1.jpg" alt="rios-analytics-dashboard screenshot" class="project-thumb" />
+            </a>
+            <div class="project-body">
+              <h3 class="project-title">
+                <a href="https://github.com/denys-analytics/rios-analytics-dashboard" target="_blank" rel="noopener">rios-analytics-dashboard</a>
+              </h3>
+              <p class="project-desc" data-i18n="p1_desc">
+                Power-BI-BI-Lösung für Vertriebsperformance, Zahlungsanalysen, Trichter-KPIs und Umsatzentwicklung.
               </p>
+              <div class="tags">
+                <span class="tag">Power BI</span>
+                <span class="tag">DAX</span>
+                <span class="tag">Sales BI</span>
+              </div>
             </div>
-            <div class="tags">
-              <span class="tag">Power BI</span>
-              <span class="tag">Qlik Sense</span>
-              <span class="tag">DAX</span>
-              <span class="tag">SQL</span>
-            </div>
-          </div>
+          </article>
 
-          <div class="project-card">
-            <div>
-              <h3 data-i18n="c2_title">Automatisierter ERP- & EDI-Datenabgleich</h3>
-              <p data-i18n="c2_desc">
-                Integration und Plausibilitätsprüfung von Belegflüssen zwischen ERP-Systemen und elektronischen Handelsplattformen (Comarch, Metro Link, Edin). Steigerung der Berichtsgenauigkeit um 25 %.
+          <article class="project-card">
+            <a href="https://github.com/denys-analytics/airlines-performance-analytics" target="_blank" rel="noopener" class="project-thumb-link">
+              <img src="assets/airlines.jpg" alt="airlines-performance-analytics screenshot" class="project-thumb" />
+            </a>
+            <div class="project-body">
+              <h3 class="project-title">
+                <a href="https://github.com/denys-analytics/airlines-performance-analytics" target="_blank" rel="noopener">airlines-performance-analytics</a>
+              </h3>
+              <p class="project-desc" data-i18n="p2_desc">
+                Tableau-Analyse zu Verspätungen, Ausfällen, Saisonalität und Ursachen von Flugstörungen in den USA.
               </p>
+              <div class="tags">
+                <span class="tag">Tableau</span>
+                <span class="tag">Operations</span>
+                <span class="tag">KPIs</span>
+              </div>
             </div>
-            <div class="tags">
-              <span class="tag">ETL</span>
-              <span class="tag">EDI</span>
-              <span class="tag">ERP</span>
-              <span class="tag">Data Quality</span>
-            </div>
-          </div>
+          </article>
 
-          <div class="project-card">
-            <div>
-              <h3 data-i18n="c3_title">Produkt- & Datenanalyse mit Python & SQL</h3>
-              <p data-i18n="c3_desc">
-                Explorative Datenanalyse, Kohorten- und Funnel-Auswertungen, statistische Hypothesentests sowie Automatisierung wiederkehrender Datenaufbereitungen mit Python und SQL.
+          <article class="project-card">
+            <a href="https://github.com/denys-analytics/movie-search-console" target="_blank" rel="noopener" class="project-thumb-link">
+              <img src="assets/movie-console.png" alt="movie-search-console screenshot" class="project-thumb" />
+            </a>
+            <div class="project-body">
+              <h3 class="project-title">
+                <a href="https://github.com/denys-analytics/movie-search-console" target="_blank" rel="noopener">movie-search-console</a>
+              </h3>
+              <p class="project-desc" data-i18n="p3_desc">
+                Interaktives Konsolen-Tool (MongoDB Edition) für Filmsuche, Query-Auswertung und Statistik mit modularer DB-Architektur.
               </p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">CLI</span>
+              </div>
             </div>
-            <div class="tags">
-              <span class="tag">Python</span>
-              <span class="tag">SQL</span>
-              <span class="tag">Jupyter</span>
-              <span class="tag">Analytics</span>
+          </article>
+
+          <article class="project-card">
+            <a href="https://github.com/denys-analytics/marketing-sales-analytics-platform" target="_blank" rel="noopener" class="project-thumb-link">
+              <img src="assets/cover-marketing-sales-analytics.jpg" alt="marketing-sales-analytics-platform screenshot" class="project-thumb" />
+            </a>
+            <div class="project-body">
+              <h3 class="project-title">
+                <a href="https://github.com/denys-analytics/marketing-sales-analytics-platform" target="_blank" rel="noopener">marketing-sales-analytics-platform</a>
+              </h3>
+              <p class="project-desc" data-i18n="p4_desc">
+                End-to-End-CRM-Analytics-Plattform für Attribution, Funnel-Analyse, Unit Economics, Forecasting und Dashboards.
+              </p>
+              <div class="tags">
+                <span class="tag">CRM Analytics</span>
+                <span class="tag">Forecasting</span>
+                <span class="tag">Dashboards</span>
+              </div>
             </div>
-          </div>
+          </article>
         </div>
       </section>
 
       <!-- EDUCATION & CERTIFICATIONS -->
       <section>
-        <h2 data-i18n="edu_title">Qualifikationen & Anerkennung in Deutschland</h2>
+        <h2 data-i18n="edu_title">Qualifikationen &amp; Anerkennung in Deutschland</h2>
         <ul class="cert-list">
           <li class="cert-item">
             <div>
@@ -483,47 +684,43 @@
     const translations = {
       de: {
         status: "Bremen, Deutschland · Offen für Festanstellung (Vor Ort / Hybrid / Remote)",
-        subtitle: "BI Developer & Data Analyst · Power BI, SQL, Python & ERP/EDI-Datenintegration",
-        bio: "Analytiker mit über 5 Jahren Praxiserfahrung in der Transformation komplexer operativer Daten und ERP-Daten in verlässliche Dashboards, KPIs und automatisierte Workflows für Logistik, Einkauf, Supply Chain und Vertrieb.",
+        subtitle: "BI Developer & Data Analyst · Power BI, SQL, Python, ERP/EDI & Automatisierung",
+        bio: "Analytiker mit über 6 Jahren Praxiserfahrung in Prozessanalyse, Datenmodellierung sowie der Transformation operativer ERP-/EDI-Daten in verlässliche Dashboards, KPIs und automatisierte Workflows.",
         cta_email: "E-Mail schreiben",
-        m1: "Praxiserfahrung in BI, Datenanalyse & ERP-Integration",
-        m2: "Reduzierung manueller Dateneingaben durch automatisches Matching",
+        m1: "Praxiserfahrung in BI, Analyse, QA & ERP-Integration",
+        m2: "Reduzierung manueller Dateneingaben durch Automatisierung",
         m3: "Weniger Lieferverzögerungen durch Supply-Chain-Dashboards",
-        m4: "Weiterbildung Data Analyst + KI (IT Career Hub Berlin)",
+        m4: "Höhere Datenqualität & Konsistenz im Reporting",
         skills_title: "Kernkompetenzen & Tech-Stack",
         sk1: "BI & Datenvisualisierung",
         sk2: "Datenbanken, Code & ETL",
-        sk3: "ERP, EDI & Prozesse",
-        cases_title: "Ausgewählte Schwerpunkte & Projekterfahrung",
-        c1_title: "Supply Chain & Logistik-Reporting (Power BI / Qlik)",
-        c1_desc: "Konzeption und Pflege interaktiver Management-Dashboards für Vertrieb, Einkauf und Logistik. Transparenz über Bestände, Lieferzeiten und Engpässe führte zu 20 % weniger Lieferverzögerungen.",
-        c2_title: "Automatisierter ERP- & EDI-Datenabgleich",
-        c2_desc: "Integration und Plausibilitätsprüfung von Belegflüssen zwischen ERP-Systemen und elektronischen Handelsplattformen (Comarch, Metro Link, Edin). Steigerung der Berichtsgenauigkeit um 25 %.",
-        c3_title: "Produkt- & Datenanalyse mit Python & SQL",
-        c3_desc: "Explorative Datenanalyse, Kohorten- und Funnel-Auswertungen, statistische Hypothesentests sowie Automatisierung wiederkehrender Datenaufbereitungen mit Python und SQL.",
+        sk3: "ERP, EDI & Prozessanalyse",
+        projects_title: "GitHub-Projekte",
+        p1_desc: "Power-BI-BI-Lösung für Vertriebsperformance, Zahlungsanalysen, Trichter-KPIs und Umsatzentwicklung.",
+        p2_desc: "Tableau-Analyse zu Verspätungen, Ausfällen, Saisonalität und Ursachen von Flugstörungen in den USA.",
+        p3_desc: "Interaktives Konsolen-Tool (MongoDB Edition) für Filmsuche, Query-Auswertung und Statistik mit modularer DB-Architektur.",
+        p4_desc: "End-to-End-CRM-Analytics-Plattform für Attribution, Funnel-Analyse, Unit Economics, Forecasting und Dashboards.",
         edu_title: "Qualifikationen & Anerkennung in Deutschland",
         e1_t: "ZAB-Zeugnisbewertung: Hochschulabschluss auf Master-Ebene"
       },
       en: {
         status: "Bremen, Germany · Open to Permanent Roles (On-site / Hybrid / Remote)",
-        subtitle: "BI Developer & Data Analyst · Power BI, SQL, Python & ERP/EDI Data Integration",
-        bio: "Data Analyst and BI Developer with 5+ years of hands-on experience turning operational and ERP data into reliable dashboards, KPIs, and automated workflows across logistics, purchasing, supply chain, and sales.",
+        subtitle: "BI Developer & Data Analyst · Power BI, SQL, Python, ERP/EDI & Automation",
+        bio: "Analyst with 6+ years of hands-on experience in process analysis, data modeling, and turning ERP/EDI operational data into reliable dashboards, KPIs, and automated workflows.",
         cta_email: "Send Email",
-        m1: "Hands-on experience in BI, Data Analytics & ERP Integration",
-        m2: "Reduction in manual data entry via automated invoice matching",
+        m1: "Hands-on experience in BI, Analytics, QA & ERP Integration",
+        m2: "Reduction in manual data entry via automation",
         m3: "Fewer delivery delays through Supply Chain dashboards",
-        m4: "Data Analyst + AI Training Program (IT Career Hub Berlin)",
+        m4: "Higher data quality & consistency in reporting",
         skills_title: "Core Competencies & Tech Stack",
         sk1: "BI & Data Visualization",
         sk2: "Databases, Code & ETL",
-        sk3: "ERP, EDI & Business Processes",
-        cases_title: "Key Focus Areas & Project Experience",
-        c1_title: "Supply Chain & Logistics Reporting (Power BI / Qlik)",
-        c1_desc: "Designed and maintained interactive management dashboards for sales, purchasing, and logistics. Improved visibility into stock levels and lead times, cutting delivery delays by 20%.",
-        c2_title: "Automated ERP & EDI Data Reconciliation",
-        c2_desc: "Integrated and validated document pipelines between ERP systems and EDI platforms (Comarch, Metro Link, Edin), increasing reporting accuracy by 25%.",
-        c3_title: "Product & Data Analytics with Python & SQL",
-        c3_desc: "Exploratory data analysis, cohort and funnel tracking, statistical hypothesis testing, and automated data preparation pipelines using Python and SQL.",
+        sk3: "ERP, EDI & Process Analysis",
+        projects_title: "GitHub Projects",
+        p1_desc: "Power BI business intelligence solution for sales performance, payment analytics, funnel KPIs, and revenue trends.",
+        p2_desc: "Tableau analytical project exploring flight delays, cancellations, seasonality, and disruption root causes across the US.",
+        p3_desc: "Interactive console tool (MongoDB Edition) for movie search, query analytics, and statistics with modular DB backends.",
+        p4_desc: "End-to-end CRM analytics platform covering marketing attribution, funnel analysis, unit economics, forecasting, and dashboards.",
         edu_title: "Qualifications & German Recognition",
         e1_t: "ZAB Statement of Comparability: Master's Degree Level"
       }
