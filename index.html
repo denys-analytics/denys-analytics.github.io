@@ -67,7 +67,7 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 2rem 1.25rem 4rem;
     }
@@ -292,14 +292,15 @@
       font-weight: 500;
     }
 
-    /* Project Cards with Screenshot -> Linked Title -> Short Description */
+    /* Project Cards: Row 1 = 3 cards (CRM in center), Row 2 = 2 cards centered */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 1.35rem;
     }
 
     .project-card {
+      grid-column: span 2;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -308,6 +309,14 @@
       flex-direction: column;
       backdrop-filter: blur(6px);
       transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .project-card.row2-left {
+      grid-column: 2 / span 2;
+    }
+
+    .project-card.row2-right {
+      grid-column: 4 / span 2;
     }
 
     .project-card:hover {
@@ -346,6 +355,7 @@
       font-size: 1.05rem;
       font-weight: 700;
       margin-bottom: 0.5rem;
+      overflow-wrap: anywhere;
     }
 
     .project-title a {
@@ -408,6 +418,17 @@
 
     footer a { color: var(--accent); text-decoration: none; }
 
+    @media (max-width: 900px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .project-card,
+      .project-card.row2-left,
+      .project-card.row2-right {
+        grid-column: span 1;
+      }
+    }
+
     @media (max-width: 720px) {
       .hero {
         grid-template-columns: 1fr;
@@ -416,6 +437,14 @@
       .avatar-wrap {
         width: 150px;
         height: 150px;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-card,
+      .project-card.row2-left,
+      .project-card.row2-right {
+        grid-column: span 1;
       }
     }
   </style>
@@ -564,6 +593,7 @@
       <section>
         <h2 data-i18n="projects_title">GitHub-Projekte</h2>
         <div class="projects-grid">
+          <!-- Row 1: Left -->
           <article class="project-card">
             <a href="https://github.com/denys-analytics/rios-analytics-dashboard" target="_blank" rel="noopener" class="project-thumb-link">
               <img src="Rios1.jpeg" alt="rios-analytics-dashboard screenshot" class="project-thumb" />
@@ -583,6 +613,27 @@
             </div>
           </article>
 
+          <!-- Row 1: Center -->
+          <article class="project-card">
+            <a href="https://github.com/denys-analytics/marketing-sales-analytics-platform" target="_blank" rel="noopener" class="project-thumb-link">
+              <img src="DA2.jpeg" alt="marketing-sales-analytics-platform screenshot" class="project-thumb" />
+            </a>
+            <div class="project-body">
+              <h3 class="project-title">
+                <a href="https://github.com/denys-analytics/marketing-sales-analytics-platform" target="_blank" rel="noopener">marketing-sales-analytics-platform</a>
+              </h3>
+              <p class="project-desc" data-i18n="p4_desc">
+                End-to-End-CRM-Analytics-Plattform für Attribution, Funnel-Analyse, Unit Economics, Forecasting und Dashboards.
+              </p>
+              <div class="tags">
+                <span class="tag">CRM Analytics</span>
+                <span class="tag">Forecasting</span>
+                <span class="tag">Dashboards</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 1: Right -->
           <article class="project-card">
             <a href="https://github.com/denys-analytics/airlines-performance-analytics" target="_blank" rel="noopener" class="project-thumb-link">
               <img src="Tableu1.jpeg" alt="airlines-performance-analytics screenshot" class="project-thumb" />
@@ -602,9 +653,10 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <!-- Row 2: Left -->
+          <article class="project-card row2-left">
             <a href="https://github.com/denys-analytics/movie-search-console" target="_blank" rel="noopener" class="project-thumb-link">
-              <img src="Films1.png" alt="movie-search-console screenshot" class="project-thumb" />
+              <img src="Фільми1.png" alt="movie-search-console screenshot" class="project-thumb" />
             </a>
             <div class="project-body">
               <h3 class="project-title">
@@ -621,21 +673,22 @@
             </div>
           </article>
 
-          <article class="project-card">
-            <a href="https://github.com/denys-analytics/marketing-sales-analytics-platform" target="_blank" rel="noopener" class="project-thumb-link">
-              <img src="DA2.jpeg" alt="marketing-sales-analytics-platform screenshot" class="project-thumb" />
+          <!-- Row 2: Right -->
+          <article class="project-card row2-right">
+            <a href="https://github.com/denys-analytics/vysyvanka-ai-assistant" target="_blank" rel="noopener" class="project-thumb-link">
+              <img src="V1.png" alt="vysyvanka-ai-assistant screenshot" class="project-thumb" />
             </a>
             <div class="project-body">
               <h3 class="project-title">
-                <a href="https://github.com/denys-analytics/marketing-sales-analytics-platform" target="_blank" rel="noopener">marketing-sales-analytics-platform</a>
+                <a href="https://github.com/denys-analytics/vysyvanka-ai-assistant" target="_blank" rel="noopener">vysyvanka-ai-assistant</a>
               </h3>
-              <p class="project-desc" data-i18n="p4_desc">
-                End-to-End-CRM-Analytics-Plattform für Attribution, Funnel-Analyse, Unit Economics, Forecasting und Dashboards.
+              <p class="project-desc" data-i18n="p5_desc">
+                AI Telegram Assistant · Produktempfehlungen, Kundenberatung und Verkaufsautomatisierung für einen Trachten-/Stickerei-Shop.
               </p>
               <div class="tags">
-                <span class="tag">CRM Analytics</span>
-                <span class="tag">Forecasting</span>
-                <span class="tag">Dashboards</span>
+                <span class="tag">AI Agent</span>
+                <span class="tag">Telegram</span>
+                <span class="tag">Automation</span>
               </div>
             </div>
           </article>
@@ -700,6 +753,7 @@
         p2_desc: "Tableau-Analyse zu Verspätungen, Ausfällen, Saisonalität und Ursachen von Flugstörungen in den USA.",
         p3_desc: "Interaktives Konsolen-Tool (MongoDB Edition) für Filmsuche, Query-Auswertung und Statistik mit modularer DB-Architektur.",
         p4_desc: "End-to-End-CRM-Analytics-Plattform für Attribution, Funnel-Analyse, Unit Economics, Forecasting und Dashboards.",
+        p5_desc: "AI Telegram Assistant · Produktempfehlungen, Kundenberatung und Verkaufsautomatisierung für einen Trachten-/Stickerei-Shop.",
         edu_title: "Qualifikationen & Anerkennung in Deutschland",
         e1_t: "ZAB-Zeugnisbewertung: Hochschulabschluss auf Master-Ebene"
       },
@@ -721,6 +775,7 @@
         p2_desc: "Tableau analytical project exploring flight delays, cancellations, seasonality, and disruption root causes across the US.",
         p3_desc: "Interactive console tool (MongoDB Edition) for movie search, query analytics, and statistics with modular DB backends.",
         p4_desc: "End-to-end CRM analytics platform covering marketing attribution, funnel analysis, unit economics, forecasting, and dashboards.",
+        p5_desc: "AI Telegram Assistant · Product recommendations, customer guidance, and sales automation for an embroidered apparel store.",
         edu_title: "Qualifications & German Recognition",
         e1_t: "ZAB Statement of Comparability: Master's Degree Level"
       }
